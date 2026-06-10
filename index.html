@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável - Agrinho</title>
+    <!-- Google Fonts para Tipografia Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIÁVEIS --- */
+        :root {
+            --bg-deep-pink: #3d0016; /* Rosa cereja escuro para fundo principal */
+            --bg-mid-pink: #6b0f34;  /* Rosa médio vibrante */
+            --bg-light-pink: #9e2255; /* Rosa claro para destaques */
+            --gold-primary: #D4AF37;  /* Dourado metálico principal */
+            --gold-light: #F3E5AB;    /* Dourado suave/creme */
+            --gold-gradient: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #AA7C11 100%);
+            --text-white: #FFFFFF;
+            --text-light: #FFF0F5;    /* Branco rosado delicado */
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --shadow-gold: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-deep-pink);
+            color: var(--text-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(107, 15, 52, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(158, 34, 85, 0.3) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* --- FLORES DOURADAS DECORATIVAS (BACKGROUND) --- */
+        .decor-flower {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .flower-top-left { top: 5%; left: -20px; transform: rotate(15deg); }
+        .flower-mid-right { top: 40%; right: -30px; transform: rotate(-45deg); width: 200px; height: 200px; }
+        .flower-bottom-left { bottom: 10%; left: -40px; transform: rotate(60deg); width: 180px; height: 180px; }
+
+        /* --- TIPOGRAFIA & ACENTOS --- */
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            color: var(--text-white);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .gold-highlight {
+            color: var(--gold-primary);
+            font-weight: 700;
+            text-shadow: 0px 0px 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .section-title-container {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        /* Vetor de Flor sob o título */
+        .title-flower-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px auto;
+            display: block;
+        }
+
+        /* --- CABEÇALHO (NAVBAR) --- */
+        header {
+            background-color: rgba(61, 0, 22, 0.9);
+            border-bottom: 2px solid var(--gold-primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+        }
+
+        .logo-text {
+            font-family: var(--font-title);
+            color: var(--text-white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(rgba(61, 0, 22, 0.85), rgba(107, 15, 52, 0.9)), 
+                        radial-gradient(ellipse at center, rgba(158, 34, 85, 0.4) 0%, transparent 70%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            background-color: rgba(212, 175, 55, 0.1);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-gold);
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #ffeeb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            color: var(--text-light);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: var(--bg-deep-pink) !important;
+            box-shadow: var(--shadow-gold);
+            border: none;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-light);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--text-white);
+            transform: translateY(-3px);
+        }
+
+        /* --- SEÇÕES PRINCIPAIS --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* --- O DESAFIO --- */
+        .challenge-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .challenge-text blockquote {
+            border-left: 3px solid var(--gold-primary);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .challenge-graphic {
+            background-color: var(--bg-mid-pink);
+            border: 2px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .graphic-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-gradient);
+            color: var(--bg-deep-pink);
+            padding: 0.4rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* --- ESTATÍSTICAS DA EMBRAPA --- */
+        .stats-section {
+            background: linear-gradient(185deg, var(--bg-mid-pink) 0%, var(--bg-deep-pink) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 4rem 3rem;
+            margin: 4rem auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background-color: rgba(61, 0, 22, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+        }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            line-height: 1;
+            margin-bottom: 0.8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: #ffcbdc;
+        }
+
+        /* --- TECNOLOGIAS SUSTENTÁVEIS --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background-color: var(--bg-mid-pink);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tech-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .tech-icon-wrapper {
+            background-color: var(--bg-deep-pink);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold-primary);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .tech-icon {
+            width: 35px;
+            height: 35px;
+        }
+
+        .tech-card h3 {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+        }
+
+        /* --- CONSCIENTIZAÇÃO & BOAS PRÁTICAS --- */
+        .awareness {
+            background-color: rgba(107, 15, 52, 0.5);
+            border-radius: 12px;
+            padding: 4rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--gold-gradient);
+            color: var(--bg-deep-pink);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .step-content h4 {
+            font-size: 1.15rem;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #21000b;
+            border-top: 3px solid var(--gold-primary);
+            padding: 5rem 2rem 2rem 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info p {
+            margin-top: 1rem;
+            max-width: 400px;
+        }
+
+        .footer-links h4, .footer-info h4 {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 240, 245, 0.6);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 968px) {
+            .challenge-container, .steps-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            section {
+                padding: 4rem 1.5rem;
+            }
+            .stats-section {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SÍMBOLOS SVG REUTILIZÁVEIS (FLORES DOURADAS E ÍCONES) -->
+    <svg style="display: none;">
+        <!-- Definição do Gradiente Dourado Realístico -->
+        <defs>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD700" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#AA7C11" />
+            </linearGradient>
+        </defs>
+
+        <!-- Flor de Lótus / Flor Agrinho Dourada -->
+        <g id="flower-gold">
+            <path fill="url(#gold-grad)" d="M25 5 C15 15, 10 25, 25 45 C40 25, 35 15, 25 5 Z"/>
+            <path fill="url(#gold-grad)" d="M5 25 C15 15, 25 10, 45 25 C25 40, 15 35, 5 25 Z"/>
+            <path fill="url(#gold-grad)" d="M25 45 C15 35, 10 25, 25 5 C40 25, 35 35, 25 45 Z" opacity="0.7"/>
+            <path fill="url(#gold-grad)" d="M45 25 C35 15, 25 10, 5 25 C25 40, 35 35, 45 25 Z" opacity="0.7"/>
+            <!-- Pétalas Diagonal -->
+            <path fill="url(#gold-grad)" d="M11 11 C11 20, 18 22, 25 25 C22 18, 20 11, 11 11 Z"/>
+            <path fill="url(#gold-grad)" d="M39 11 C30 11, 28 18, 25 25 C28 22, 39 20, 39 11 Z"/>
+            <path fill="url(#gold-grad)" d="M11 39 C11 30, 18 28, 25 25 C22 28, 20 39, 11 39 Z"/>
+            <path fill="url(#gold-grad)" d="M39 39 C30 39, 28 28, 25 25 C28 28, 39 30, 39 39 Z"/>
+            <!-- Miolo da Flor -->
+            <circle cx="25" cy="25" r="5" fill="#FFF" />
+            <circle cx="25" cy="25" r="3" fill="url(#gold-grad)" />
+        </g>
+
+        <!-- Ícone: Folha / Sustentabilidade -->
+        <g id="icon-leaf">
+            <path fill="url(#gold-grad)" d="M16 2.012C10.377 2.012 5.053 5.4 3.01 10.99c-2.316 6.332-.387 13.565 4.887 18.066C10.156 31 13 32 16 32c10.458 0 14-7.542 14-16C30 7.458 24.458 2.012 16 2.012zm4.333 11.231s-3.5 1.5-6.5 5.5c-1 1.333-2 3.5-2 3.5s2.5-1 4-2.5c2.5-2.5 4.5-6.5 4.5-6.5z"/>
+        </g>
+        <!-- Ícone: Árvore / Conservação -->
+        <g id="icon-tree">
+            <path fill="url(#gold-grad)" d="M16 2C9.37 2 4 7.37 4 14c0 3.86 1.83 7.29 4.67 9.5L7.2 29.5c-.34.68.15 1.5.91 1.5h15.78c.76 0 1.25-.82.91-1.5l-1.47-6c2.84-2.21 4.67-5.64 4.67-9.5 0-6.63-5.37-12-12-12zm-2 24h4v4h-4v-4z"/>
+        </g>
+        <!-- Ícone: Tecnologia / Inovação -->
+        <g id="icon-tech">
+            <path fill="url(#gold-grad)" d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm4.5 19.5h-9a1.5 1.5 0 010-3h9a1.5 1.5 0 010 3zm2-5h-13a1.5 1.5 0 010-3h13a1.5 1.5 0 010 3zm-2-5h-9a1.5 1.5 0 010-3h9a1.5 1.5 0 010 3z"/>
+        </g>
+    </svg>
+
+    <!-- FLORES FLUTUANTES (BACKGROUND DECOR) -->
+    <svg class="decor-flower flower-top-left" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+    <svg class="decor-flower flower-mid-right" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+    <svg class="decor-flower flower-bottom-left" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+                <div class="logo-text">PROJETO<span>AGRINHO</span></div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#equilibrio">O Equilíbrio</a></li>
+                    <li><a href="#dados">Dados Reais</a></li>
+                    <li><a href="#tecnologia">Tecnologias</a></li>
+                    <li><a href="#consciente">Ação Cidadã</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">Tema Oficial Agrinho</div>
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>Descubra como o equilíbrio harmônico entre a alta produção de alimentos e o respeito absoluto ao meio ambiente garante um futuro próspero para as próximas gerações.</p>
+            <div class="hero-btns">
+                <a href="#equilibrio" class="btn btn-gold">Saber Mais</a>
+                <a href="#dados" class="btn btn-outline">Ver Dados da Embrapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: O EQUILÍBRIO -->
+    <section id="equilibrio">
+        <div class="section-title-container">
+            <svg class="title-flower-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+            <h2 class="section-title">O Equilíbrio Necessário</h2>
+        </div>
+        
+        <div class="challenge-container">
+            <div class="challenge-text">
+                <p>O agronegócio é a força motriz da economia do país, gerando empregos e alimentando milhões de famílias no mundo. Por outro lado, a preservação ambiental é o que garante os recursos fundamentais para que essa produção continue existindo: solo fértil, água limpa e clima equilibrado.</p>
+                <blockquote>
+                    "O verdadeiro agro forte não é aquele que apenas extrai, mas o que devolve vitalidade e equilíbrio ao ciclo natural."
+                </blockquote>
+                <p>Unir esses dois lados não é apenas possível, é a única solução viável para o nosso futuro. Através de técnicas sustentáveis desenvolvidas por cientistas e aplicadas por produtores conscientes, o Brasil lidera essa jornada mundial.</p>
+            </div>
+            
+            <div class="challenge-graphic">
+                <div class="graphic-badge">Modelo de Sustentabilidade</div>
+                <svg class="title-flower-icon" style="width: 60px; height: 60px; margin-bottom: 1.5rem;" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+                <h3 style="margin-bottom: 1rem;" class="gold-highlight">O Triângulo da Força Verde</h3>
+                <p style="font-size: 0.95rem;">Um pilar de sustentação baseado em três metas essenciais:</p>
+                <ul style="list-style: none; text-align: left; max-width: 280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem;">
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;"><span style="color: var(--gold-primary);">✔</span> Produção Intensificada</li>
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;"><span style="color: var(--gold-primary);">✔</span> Conservação do Solo e Água</li>
+                    <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;"><span style="color: var(--gold-primary);">✔</span> Biodiversidade Preservada</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: DADOS QUE COMPROVAM -->
+    <section id="dados" style="background-color: rgba(107, 15, 52, 0.2);">
+        <div class="section-title-container">
+            <svg class="title-flower-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+            <h2 class="section-title">Dados Científicos e Reais</h2>
+        </div>
+
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto;">
+            Muitas vezes desconhecemos o papel do produtor rural brasileiro na conservação ambiental. Os dados científicos e cadastrais consolidados pela <strong class="gold-highlight">EMBRAPA Territorial</strong> provam o compromisso do setor com a sustentabilidade:
+        </p>
+
+        <div class="stats-section">
+            <h3 style="text-align: center; margin-bottom: 2rem;" class="gold-highlight">O Brasil Preserva a sua Natureza</h3>
+            
+            <div class="stats-grid">
+                <!-- Stat 1 -->
+                <div class="stat-card">
+                    <div class="stat-number">66,3%</div>
+                    <div class="stat-label">Do Território Nacional</div>
+                    <div class="stat-desc">É dedicado integralmente à preservação e proteção da vegetação nativa original do país.</div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="stat-card">
+                    <div class="stat-number">33,2%</div>
+                    <div class="stat-label">Preservado pelo Agro</div>
+                    <div class="stat-desc">Área mantida voluntária e legalmente conservada pelos produtores rurais dentro de suas propriedades privadas (CAR).</div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="stat-card">
+                    <div class="stat-number">20%</div>
+                    <div class="stat-label">Mais Produtividade</div>
+                    <div class="stat-desc">Aumento médio de produtividade em fazendas que utilizam técnicas corretas de conservação e manejo do solo.</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; font-size: 0.8rem; margin-top: 2rem; color: var(--gold-light); opacity: 0.8;">
+                *Fontes oficiais consolidadas: EMBRAPA (Análise do Cadastro Ambiental Rural - CAR) e relatórios ambientais do IBAMA.
+            </p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: TECNOLOGIAS SUSTENTÁVEIS -->
+    <section id="tecnologia">
+        <div class="section-title-container">
+            <svg class="title-flower-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+            <h2 class="section-title">Como o Campo se Modernizou</h2>
+        </div>
+
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 4rem auto;">
+            A ciência agropecuária brasileira desenvolveu inovações que reduzem as emissões de gases de efeito estufa e otimizam a produtividade sem degradar o ecossistema.
+        </p>
+
+        <div class="tech-grid">
+            <!-- Tech 1 -->
+            <div class="tech-card">
+                <div class="tech-icon-wrapper">
+                    <svg class="tech-icon" viewBox="0 0 32 32"><use href="#icon-leaf"/></svg>
+                </div>
+                <h3>Integração Lavoura-Pecuária-Floresta (ILPF)</h3>
+                <p style="font-size: 0.95rem;">Estratégia que integra diferentes sistemas produtivos (agrícola, pecuário e florestal) na mesma área. Essa técnica recupera pastagens degradadas, aumenta a renda e sequestra altas quantidades de carbono do ar.</p>
+            </div>
+
+            <!-- Tech 2 -->
+            <div class="tech-card">
+                <div class="tech-icon-wrapper">
+                    <svg class="tech-icon" viewBox="0 0 32 32"><use href="#icon-tech"/></svg>
+                </div>
+                <h3>Sistema de Plantio Direto (SPD)</h3>
+                <p style="font-size: 0.95rem;">O plantio é feito diretamente sobre a palha da colheita anterior, sem arar o solo. Isso evita a erosão provocada pelas chuvas, mantém a umidade natural da terra e reduz drasticamente a queima de combustíveis em tratores.</p>
+            </div>
+
+            <!-- Tech 3 -->
+            <div class="tech-card">
+                <div class="tech-icon-wrapper">
+                    <svg class="tech-icon" viewBox="0 0 32 32"><use href="#icon-tree"/></svg>
+                </div>
+                <h3>Bioinsumos e Controle Biológico</h3>
+                <p style="font-size: 0.95rem;">Substituição progressiva de defensivos químicos por defensivos e fertilizantes biológicos baseados em microrganismos nativos (fungos, bactérias benéficas). Isso preserva a fauna local, abelhas e nascentes d'água.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: CONSCIENTIZAÇÃO -->
+    <section id="consciente" style="margin-bottom: 4rem;">
+        <div class="section-title-container">
+            <svg class="title-flower-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+            <h2 class="section-title">Nossa Missão como População</h2>
+        </div>
+
+        <div class="awareness">
+            <h3 style="text-align: center;" class="gold-highlight">Como Podemos Ajudar nessa Transformação?</h3>
+            <p style="text-align: center; max-width: 700px; margin: 1rem auto 2rem auto;">Sustentabilidade não acontece apenas no campo, ela começa nas nossas escolhas de consumo cotidianas.</p>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Consumo Consciente</h4>
+                        <p style="font-size: 0.9rem;">Dê preferência a produtores e cooperativas locais que possuem selos de certificação ambiental ou de práticas sustentáveis.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Combate ao Desperdício</h4>
+                        <p style="font-size: 0.9rem;">O desperdício de alimento exige que mais recursos naturais sejam explorados. Reduzir perdas em casa preserva o solo e a água do país.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Apoio à Ciência Nacional</h4>
+                        <p style="font-size: 0.9rem;">Valorize o trabalho da EMBRAPA e das universidades brasileiras, que criam soluções sustentáveis baseadas na nossa rica biodiversidade.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Educação e Diálogo</h4>
+                        <p style="font-size: 0.9rem;">Espalhe conhecimento correto! Ensine que o agro e a floresta não são inimigos, e sim aliados fundamentais para a existência humana.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem;">
+                    <svg class="logo-icon" viewBox="0 0 50 50"><use href="#flower-gold"/></svg>
+                    <div class="logo-text">PROJETO<span>AGRINHO</span></div>
+                </a>
+                <p style="font-size: 0.9rem;">Este site foi desenvolvido com fins educacionais para promover a conscientização sobre a importância crucial da sustentabilidade no agronegócio e incentivar a união harmoniosa da produção com a proteção ambiental.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#equilibrio">O Equilíbrio</a></li>
+                    <li><a href="#dados">Dados Reais</a></li>
+                    <li><a href="#tecnologia">Tecnologias</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Órgãos Parceiros</h4>
+                <ul>
+                    <li><a href="https://www.embrapa.br" target="_blank" rel="noopener">EMBRAPA</a></li>
+                    <li><a href="https://www.gov.br/ibama" target="_blank" rel="noopener">IBAMA</a></li>
+                    <li><a href="https://www.gov.br/agricultura" target="_blank" rel="noopener">MAPA</a></li>
+                    <li><a href="https://www.sistemafaep.org.br" target="_blank" rel="noopener">SENAR / FAEP</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Concurso Agrinho. Tema: "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente".</p>
+            <p style="margin-top: 5px; font-size: 0.75rem; opacity: 0.7;">Desenvolvido com carinho para inspirar jovens e adultos em prol de um amanhã equilibrado.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
